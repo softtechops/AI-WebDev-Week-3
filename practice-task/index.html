@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 3 — JavaScript Practice Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="page-header">
+      <p class="eyebrow">Week 3 • JavaScript Fundamentals</p>
+      <h1>Practice Questions</h1>
+      <p class="subtitle">
+        Variables, Data Types, Loops, Functions, Events, DOM Manipulation, and Arrays.
+      </p>
+    </header>
+
+    <main class="grid">
+      <!-- Practice Question 1: Even or Odd Checker -->
+      <section class="card" aria-labelledby="q1-title">
+        <span class="badge">Question 1</span>
+        <h2 id="q1-title">Even or Odd Checker</h2>
+        <p class="card-desc">
+          Uses a JavaScript function to check whether an entered integer is even or odd.
+        </p>
+
+        <form id="evenOddForm" class="inline-form" novalidate>
+          <label for="numberInput" class="sr-only">Enter a number</label>
+          <input
+            id="numberInput"
+            type="number"
+            step="1"
+            placeholder="Enter a whole number"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Check</button>
+        </form>
+
+        <div id="evenOddResult" class="result-box" role="status" aria-live="polite">
+          Enter a number above to check it.
+        </div>
+
+        <div class="sample-section">
+          <p class="sample-label">Quick loop check on sample array:</p>
+          <div id="sampleArrayList" class="chip-list"></div>
+        </div>
+      </section>
+
+      <!-- Practice Question 2: Color-Changing Button -->
+      <section class="card" aria-labelledby="q2-title">
+        <span class="badge">Question 2</span>
+        <h2 id="q2-title">Color-Changing Button</h2>
+        <p class="card-desc">
+          Click the button below to cycle through a palette of colors using an array and click event.
+        </p>
+
+        <div class="color-stage">
+          <button id="colorChangeBtn" type="button" class="color-btn">
+            Click to Change Color
+          </button>
+          <div class="color-meta">
+            <span>Current: <strong id="currentColorText">#2563eb (Royal Blue)</strong></span>
+            <span>Clicks: <strong id="clickCount">0</strong></span>
+          </div>
+          <div id="colorHistory" class="swatch-row" aria-label="Color history"></div>
+        </div>
+      </section>
+
+      <!-- Practice Question 3: Simple Calculator -->
+      <section class="card card-calculator" aria-labelledby="q3-title">
+        <span class="badge">Question 3</span>
+        <h2 id="q3-title">Simple Calculator</h2>
+        <p class="card-desc">
+          Perform basic arithmetic operations (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>, <code>%</code>).
+        </p>
+
+        <div class="calculator" role="application" aria-label="Simple Calculator">
+          <div class="calc-display">
+            <div id="calcExpression" class="calc-expression" aria-live="polite"></div>
+            <div id="calcOutput" class="calc-output" aria-live="polite">0</div>
+          </div>
+
+          <div class="calc-keys">
+            <button type="button" class="key key-util" data-action="clear">C</button>
+            <button type="button" class="key key-util" data-action="backspace" aria-label="Backspace">⌫</button>
+            <button type="button" class="key key-util" data-value="%">%</button>
+            <button type="button" class="key key-op" data-value="/">÷</button>
+
+            <button type="button" class="key" data-value="7">7</button>
+            <button type="button" class="key" data-value="8">8</button>
+            <button type="button" class="key" data-value="9">9</button>
+            <button type="button" class="key key-op" data-value="*">×</button>
+
+            <button type="button" class="key" data-value="4">4</button>
+            <button type="button" class="key" data-value="5">5</button>
+            <button type="button" class="key" data-value="6">6</button>
+            <button type="button" class="key key-op" data-value="-">−</button>
+
+            <button type="button" class="key" data-value="1">1</button>
+            <button type="button" class="key" data-value="2">2</button>
+            <button type="button" class="key" data-value="3">3</button>
+            <button type="button" class="key key-op" data-value="+">+</button>
+
+            <button type="button" class="key key-zero" data-value="0">0</button>
+            <button type="button" class="key" data-value=".">.</button>
+            <button type="button" class="key key-eq" data-action="equals">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practice Question 4: Dynamic Date Display -->
+      <section class="card" aria-labelledby="q4-title">
+        <span class="badge">Question 4</span>
+        <h2 id="q4-title">Today's Date (Dynamic)</h2>
+        <p class="card-desc">
+          Displays the current date and live time dynamically using JavaScript's <code>Date</code> object.
+        </p>
+
+        <div class="date-display">
+          <p id="dayOfWeek" class="date-weekday">—</p>
+          <p id="fullDate" class="date-main">—</p>
+          <p id="liveClock" class="date-clock">—</p>
+          <div class="date-meta">
+            <div>
+              <span class="meta-label">Short Date</span>
+              <span id="shortDate" class="meta-value">—</span>
+            </div>
+            <div>
+              <span class="meta-label">Day of Year</span>
+              <span id="dayOfYear" class="meta-value">—</span>
+            </div>
+            <div>
+              <span class="meta-label">Timezone</span>
+              <span id="timeZone" class="meta-value">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App — Week 3 Assignment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-default">
+  <main class="app-shell">
+    <section class="weather-card" aria-label="Weather Lookup App">
+      <header class="card-header">
+        <div>
+          <p class="eyebrow">Week 3 • Assignment 1</p>
+          <h1>Weather App</h1>
+        </div>
+        <button
+          id="settingsToggle"
+          class="icon-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="apiKeyPanel"
+          title="Configure OpenWeatherMap API Key"
+        >
+          API Key
+        </button>
+      </header>
+
+      <!-- Optional in-browser API key configuration -->
+      <section id="apiKeyPanel" class="api-panel hidden" aria-label="API Key Settings">
+        <label for="apiKeyInput">OpenWeatherMap API Key</label>
+        <div class="api-row">
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="Paste your OpenWeatherMap API key"
+            autocomplete="off"
+          />
+          <button id="saveKeyBtn" type="button" class="secondary-btn">Save</button>
+        </div>
+        <p class="hint">
+          Get a free key at
+          <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer">
+            openweathermap.org/api
+          </a>.
+          Saved locally in your browser. You can also set <code>DEFAULT_API_KEY</code> in
+          <code>script.js</code>.
+        </p>
+      </section>
+
+      <!-- City search form -->
+      <form id="weatherForm" class="search-form" novalidate>
+        <label for="cityInput" class="sr-only">City name</label>
+        <input
+          id="cityInput"
+          type="text"
+          placeholder="Enter city name (e.g., London, Tokyo, Mumbai)"
+          autocomplete="off"
+          required
+        />
+        <button id="searchBtn" type="submit" class="primary-btn">Search</button>
+      </form>
+
+      <!-- Quick status / feedback area -->
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+      <!-- Loading state -->
+      <div id="loadingState" class="loading-state hidden" aria-hidden="true">
+        <span class="spinner"></span>
+        <span>Fetching weather data...</span>
+      </div>
+
+      <!-- Weather result display -->
+      <section id="weatherResult" class="weather-result hidden" aria-label="Current Weather">
+        <div class="result-top">
+          <div class="location-block">
+            <h2 id="cityName">—</h2>
+            <p id="weatherDescription" class="condition-desc">—</p>
+          </div>
+          <img id="weatherIcon" class="weather-icon" src="" alt="" />
+        </div>
+
+        <div class="temp-row">
+          <p id="temperature" class="temperature">—°C</p>
+          <div class="unit-toggle" role="group" aria-label="Temperature unit">
+            <button id="unitC" type="button" class="unit-btn active" aria-pressed="true">°C</button>
+            <button id="unitF" type="button" class="unit-btn" aria-pressed="false">°F</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">Condition</span>
+            <span id="condition" class="metric-value">—</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Humidity</span>
+            <span id="humidity" class="metric-value">—</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Feels Like</span>
+            <span id="feelsLike" class="metric-value">—</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Wind</span>
+            <span id="windSpeed" class="metric-value">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty / welcome state -->
+      <section id="emptyState" class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="3" />
+          <path d="M24 8v4M24 36v4M8 24h4M36 24h4M13 13l3 3M32 32l3 3M35 13l-3 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <path d="M22 46h24a10 10 0 0 0 1-19.95A13 13 0 0 0 22 30a8 8 0 0 0 0 16Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+        <p>Search any city to view its current temperature, humidity, and weather condition.</p>
+      </section>
+
+      <footer class="card-footer">
+        <span>Data powered by OpenWeatherMap API</span>
+        <span id="lastUpdated"></span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
